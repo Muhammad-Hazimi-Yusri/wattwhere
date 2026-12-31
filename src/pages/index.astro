@@ -68,7 +68,7 @@ const BODY = 'text-base md:text-lg text-white/80';
           across the breakpoint.
         -->
         <aside
-          class="fixed inset-0 -z-10 h-[100dvh] w-screen md:relative md:inset-auto md:sticky md:top-4 md:order-2 md:z-10 md:h-[calc(100vh-2rem)] md:w-auto"
+          class="fixed inset-0 -z-10 h-[100dvh] w-screen max-md:[&_.maplibregl-ctrl-attrib]:hidden md:relative md:inset-auto md:sticky md:top-4 md:order-2 md:z-10 md:h-[calc(100vh-2rem)] md:w-auto"
         >
           <StoryMap client:only="react" />
         </aside>
@@ -255,6 +255,17 @@ const BODY = 'text-base md:text-lg text-white/80';
         </article>
       </div>
     </main>
+
+    <!--
+      On <md the cards scroll over the map, hiding its built-in credit.
+      OSM's tile policy requires the credit to stay visible, so phones
+      get this bar on top instead.
+    -->
+    <p class="fixed inset-x-0 bottom-0 z-20 bg-black/80 px-3 py-1 text-center text-[10px] leading-tight text-white/75 md:hidden">
+      © <a class="underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL) ·
+      Carbon © <a class="underline" href="https://www.carbonintensity.org.uk/">National Grid ESO</a> CC-BY 4.0;
+      boundaries © NESO
+    </p>
 
     <ScrollyController client:only="react" />
     <StoryProgress client:only="react" />

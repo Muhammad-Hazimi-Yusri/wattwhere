@@ -6,19 +6,14 @@ import {
   VOLTAGE_COLOURS,
 } from '../../lib/style/palette';
 
-const BASEMAP_ATTRIBUTION =
-  '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions">CARTO</a>';
-const POWER_ATTRIBUTION = '© OpenStreetMap contributors (ODbL)';
+// Shared by the basemap tiles and the power-infrastructure overlay; MapLibre
+// shows identical credits once.
+const OSM_ATTRIBUTION =
+  '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)';
 const CARBON_ATTRIBUTION =
   'Carbon © <a href="https://www.carbonintensity.org.uk/">National Grid ESO</a> CC-BY 4.0; boundaries © NESO';
 
 export const CARBON_FILL_LAYER_ID = 'gb-carbon-region-fill';
-
-function cartoTiles(stylePath: string): string[] {
-  return ['a', 'b', 'c', 'd'].map(
-    (s) => `https://${s}.basemaps.cartocdn.com/${stylePath}/{z}/{x}/{y}.png`,
-  );
-}
 
 function powerLayers(): LayerSpecification[] {
   const lines: LayerSpecification = {
@@ -144,18 +139,14 @@ export function buildStyle(
   return {
     version: 8,
     sources: {
-      'carto-base': {
+      'osm-base': {
         type: 'raster',
-        tiles: cartoTiles('dark_nolabels'),
+        // Keyless, for normal viewing only: no prefetching, and the page must
+        // send a Referer. https://operations.osmfoundation.org/policies/tiles/
+        tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
         tileSize: 256,
-        maxzoom: 20,
-        attribution: BASEMAP_ATTRIBUTION,
-      },
-      'carto-labels': {
-        type: 'raster',
-        tiles: cartoTiles('dark_only_labels'),
-        tileSize: 256,
-        maxzoom: 20,
+        maxzoom: 19,
+        attribution: OSM_ATTRIBUTION,
       },
       'gb-regions': {
         type: 'geojson',
@@ -165,14 +156,24 @@ export function buildStyle(
       'gb-power': {
         type: 'geojson',
         data: dataUrl,
-        attribution: POWER_ATTRIBUTION,
+        attribution: OSM_ATTRIBUTION,
       },
     },
     layers: [
-      { id: 'carto-base', type: 'raster', source: 'carto-base' },
+      {
+        id: 'osm-base',
+        type: 'raster',
+        source: 'osm-base',
+        // OSM's tiles are light. Dropping the colour and setting min above max
+        // inverts the brightness, giving the dark basemap the site is built on.
+        paint: {
+          'raster-saturation': -1,
+          'raster-brightness-min': 0.85,
+          'raster-brightness-max': 0.02,
+        },
+      },
       ...carbonRegionLayers(),
       ...powerLayers(),
-      { id: 'carto-labels', type: 'raster', source: 'carto-labels' },
     ],
   };
 }
