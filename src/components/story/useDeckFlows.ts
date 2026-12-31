@@ -99,11 +99,6 @@ export function useDeckFlows(
           trailLength: TRAIL_LENGTH,
           currentTime: t,
           opacity: data.length ? 1 : 0,
-          // Interleave above carbon/power overlays but below labels.
-          // `beforeId` is a documented MapboxOverlay-interleaved prop
-          // but missing from deck.gl 9.x's TripsLayer prop type; spread
-          // at the boundary to bypass the strict prop type.
-          ...({ beforeId: 'carto-labels' } as object),
         });
         overlay.setProps({ layers: [layer] });
       }

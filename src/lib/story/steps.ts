@@ -32,8 +32,8 @@ export const OVERLAY_SETS: ReadonlyArray<OverlaySet> = [
  * one rung of the grid (plants at the source, lines on the transmission
  * leg, substations as the power reaches the street).
  *
- * Note: 'carto-base' and 'carto-labels' (basemap + labels) are always
- * visible and never appear here.
+ * Note: 'osm-base' (basemap + labels) is always visible and never appears
+ * here.
  */
 export const OVERLAY_LAYER_IDS: Record<OverlaySet, ReadonlyArray<string>> = {
   'carbon-regions': ['gb-carbon-region-fill', 'gb-carbon-region-outline'],

@@ -9,8 +9,8 @@ Status: v0 — scrolly explainer (`/`) + live dashboard (`/explore`).
 ## Stack
 
 - [Astro 5](https://astro.build) (static output) with React + Tailwind.
-- [MapLibre GL JS](https://maplibre.org) with [CARTO](https://carto.com/basemaps)
-  Dark Matter raster basemap (no Mapbox token, no API key).
+- [MapLibre GL JS](https://maplibre.org) with [OpenStreetMap](https://www.openstreetmap.org)
+  standard raster tiles, darkened in the browser (no API key).
 - [deck.gl](https://deck.gl) for animated power-flow trip layers.
 - [Observable Plot](https://observablehq.com/plot) for the carbon-intensity
   and fuel-mix time series, [Scrollama](https://github.com/russellgoldenberg/scrollama)
@@ -26,7 +26,9 @@ npm run build            # outputs to dist/
 npm run preview          # serves the production build locally
 ```
 
-The basemap loads directly from CARTO's CDN — no setup. The overlay data files
+The basemap loads directly from OpenStreetMap's tile servers — no setup, but their
+[tile usage policy](https://operations.osmfoundation.org/policies/tiles/) applies:
+normal viewing only, visible credit, no bulk downloads. The overlay data files
 under `public/data/gb-*.geojson` are committed populated, so a fresh clone shows
 the region fills and power infrastructure overlays without running anything.
 `.github/workflows/refresh-data.yml` re-runs the pipeline monthly (and on
@@ -52,7 +54,7 @@ MIT — see [`LICENSE`](./LICENSE).
 
 ## Attribution
 
-- Map © OpenStreetMap contributors (ODbL).
-- Basemap tiles © [CARTO](https://carto.com/attributions).
+- Map data and basemap tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright)
+  contributors (ODbL).
 - BMRS data © Elexon Limited.
 - Carbon Intensity © National Grid ESO (CC-BY 4.0).

@@ -129,7 +129,7 @@ export default function FuelMixChart(): JSX.Element {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="absolute bottom-4 left-4 z-10 rounded-md bg-black/70 px-3 py-1.5 text-xs font-medium text-white shadow ring-1 ring-white/10 hover:bg-black/85"
+        className="absolute bottom-16 left-4 z-10 md:bottom-4 rounded-md bg-black/70 px-3 py-1.5 text-xs font-medium text-white shadow ring-1 ring-white/10 hover:bg-black/85"
       >
         24h fuel mix
       </button>
@@ -148,7 +148,7 @@ export default function FuelMixChart(): JSX.Element {
   return (
     <aside
       aria-label="GB fuel mix, last 24 hours"
-      className="absolute bottom-4 left-4 z-10 w-[min(420px,calc(100vw-2rem))] rounded-md bg-black/80 p-3 text-xs text-white shadow-lg ring-1 ring-white/10 backdrop-blur"
+      className="absolute bottom-16 left-4 z-10 md:bottom-4 w-[min(420px,calc(100vw-2rem))] rounded-md bg-black/80 p-3 text-xs text-white shadow-lg ring-1 ring-white/10 backdrop-blur"
     >
       <header className="mb-1 flex items-baseline justify-between gap-2">
         <h2 className="text-[11px] font-semibold uppercase tracking-wider text-white/80">

@@ -66,13 +66,12 @@ describe('OVERLAY_LAYER_IDS', () => {
     }
   });
 
-  it('basemap and labels are NOT in any overlay set (they are always-on)', () => {
+  it('the basemap is NOT in any overlay set (it is always-on)', () => {
     const allOverlayIds = new Set<string>();
     for (const set of OVERLAY_SETS) {
       for (const id of OVERLAY_LAYER_IDS[set]) allOverlayIds.add(id);
     }
-    expect(allOverlayIds.has('carto-base')).toBe(false);
-    expect(allOverlayIds.has('carto-labels')).toBe(false);
+    expect(allOverlayIds.has('osm-base')).toBe(false);
   });
 
   it('every overlay layer has an OVERLAY_OPACITY baseline', () => {
